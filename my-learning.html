@@ -1,16 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>My Learning - NEXORA</title>
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/my-learning.js" defer></script>
+    
 </head>
 
 <body class="my-learning-page">
+
+    <!-- Header -->
     <header>
         <h1>NEXORA</h1>
+
         <nav>
             <a href="index.html">Home</a>
             <a href="courses.html">Courses</a>
@@ -20,71 +26,550 @@
         </nav>
     </header>
 
+
     <main>
-        <section class="dashboard-header">
-            <h2>My Learning</h2>
-            <p>Keep building momentum. Your current courses and progress are all in one place.</p>
+
+        <!-- 1. Learning Hero -->
+        <section class="learning-hero">
+
+            <div class="learning-hero-content">
+
+                <span class="learning-tag">YOUR LEARNING DASHBOARD</span>
+
+                <h2>My Learning</h2>
+
+                <p>
+                    Keep building momentum. Track your progress,
+                    continue your courses and achieve your learning goals.
+                </p>
+
+                <div class="learning-hero-actions">
+                    <a href="#my-courses" class="learning-primary-btn">
+                        Explore My Courses
+                    </a>
+
+                    <a href="courses.html" class="learning-secondary-btn">
+                        Discover More Courses
+                    </a>
+                </div>
+
+            </div>
+
         </section>
 
-        <section>
-            <h2>Learning Overview</h2>
-            <div class="stats">
-                <div class="stat-card">
+
+        <!-- 2. Learning Overview -->
+        <section class="learning-overview">
+
+            <div class="learning-section-heading">
+
+                <span class="learning-section-tag">YOUR PERFORMANCE</span>
+
+                <h2>Learning Overview</h2>
+
+                <p>A quick look at your current learning journey.</p>
+
+            </div>
+
+
+            <div class="learning-stats">
+
+                <div class="learning-stat-card">
+                    <div class="stat-icon">📚</div>
                     <strong>3</strong>
-                    <span>Courses in progress</span>
+                    <span>Courses in Progress</span>
+                    <small>Currently enrolled</small>
                 </div>
-                <div class="stat-card">
+
+
+                <div class="learning-stat-card">
+                    <div class="stat-icon">📈</div>
                     <strong>64%</strong>
-                    <span>Average progress</span>
+                    <span>Average Progress</span>
+                    <small>Across active courses</small>
                 </div>
-                <div class="stat-card">
-                    <strong>7</strong>
-                    <span>Courses completed</span>
+
+
+                <div class="learning-stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <strong>1</strong>
+                    <span>Completed Courses</span>
+                    <small>In this course library</small>
                 </div>
+
+
+                <div class="learning-stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <strong>75%</strong>
+                    <span>Weekly Goal</span>
+                    <small>3 of 4 learning hours</small>
+                </div>
+
             </div>
+
         </section>
 
-        <section>
-            <h2>Continue Learning</h2>
-            <div class="learning-grid">
-                <article class="learning-card">
+
+        <!-- 3. Continue Learning -->
+        <section class="continue-learning">
+
+            <div class="learning-section-heading">
+
+                <span class="learning-section-tag">PICK UP WHERE YOU LEFT OFF</span>
+
+                <h2>Continue Learning</h2>
+
+                <p>
+                    Your ongoing courses are waiting.
+                    Continue where you last stopped.
+                </p>
+
+            </div>
+
+
+            <div class="continue-card">
+
+                <div class="continue-card-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"
+                        alt="Web development learning workspace"
+                    >
+
+                    <span class="continue-badge">IN PROGRESS</span>
+                </div>
+
+
+                <div class="continue-card-content">
+
+                    <span class="course-category">DEVELOPMENT</span>
+
                     <h3>Complete Web Development</h3>
-                    <p>Instructor: Madhan Raj</p>
-                    <div class="progress-track"><span style="width: 68%"></span></div>
-                    <div class="progress-label"><span>68% complete</span><span>8 of 12 modules</span></div>
-                    <a href="course-details.html">Continue course</a>
-                </article>
 
-                <article class="learning-card">
-                    <h3>Python for Data Science</h3>
-                    <p>Instructor: Perumal</p>
-                    <div class="progress-track"><span style="width: 42%"></span></div>
-                    <div class="progress-label"><span>42% complete</span><span>4 of 10 modules</span></div>
-                    <a href="course-details.html">Continue course</a>
-                </article>
+                    <p>
+                        Continue learning HTML, CSS and JavaScript
+                        to build modern and responsive websites.
+                    </p>
 
-                <article class="learning-card">
-                    <h3>UI/UX Design Fundamentals</h3>
-                    <p>Instructor: Gopi</p>
-                    <div class="progress-track"><span style="width: 81%"></span></div>
-                    <div class="progress-label"><span>81% complete</span><span>7 of 8 modules</span></div>
-                    <a href="course-details.html">Continue course</a>
-                </article>
+                    <div class="continue-details">
+                        <span>Instructor: Madhan Raj</span>
+                        <span>Next: JavaScript Fundamentals</span>
+                    </div>
 
-                <article class="learning-card">
-                    <h3>Artificial Intelligence Basics</h3>
-                    <p>Instructor: Ram</p>
-                    <div class="progress-track"><span style="width: 100%"></span></div>
-                    <div class="progress-label"><span>Completed</span><span>10 of 10 modules</span></div>
-                    <a href="course-details.html">Review course</a>
-                </article>
+
+                    <div class="learning-progress-heading">
+                        <strong>68% Completed</strong>
+                        <span>8 of 12 modules</span>
+                    </div>
+
+                    <div class="learning-progress-track">
+                        <span style="width: 68%"></span>
+                    </div>
+
+
+                    <a href="course-details.html" class="continue-btn">
+                        Continue Learning →
+                    </a>
+
+                </div>
+
             </div>
+
         </section>
+
+
+        <!-- 4. My Course Library -->
+        <section class="my-courses-section" id="my-courses">
+
+            <div class="learning-section-heading">
+
+                <span class="learning-section-tag">YOUR PERSONAL LIBRARY</span>
+
+                <h2>My Courses</h2>
+
+                <p>
+                    Manage your enrolled courses and monitor
+                    your progress in one place.
+                </p>
+
+            </div>
+
+
+            <!-- Search and Filters -->
+            <div class="course-library-controls">
+
+                <div class="library-search">
+                    <input
+                        type="search"
+                        id="courseSearch"
+                        placeholder="Search your courses..."
+                        aria-label="Search your courses"
+                    >
+                </div>
+
+
+                <div class="course-filters">
+
+                    <button class="filter-btn active"
+                        type="button"
+                        data-filter="all">
+                        All Courses
+                    </button>
+
+                    <button class="filter-btn"
+                        type="button"
+                        data-filter="progress">
+                        In Progress
+                    </button>
+
+                    <button class="filter-btn"
+                        type="button"
+                        data-filter="completed">
+                        Completed
+                    </button>
+
+                </div>
+
+
+                <div class="course-sort">
+
+                    <label for="courseSort">Sort by:</label>
+
+                    <select id="courseSort">
+                        <option value="default">Default</option>
+                        <option value="high">Highest Progress</option>
+                        <option value="low">Lowest Progress</option>
+                        <option value="name">Course Name</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- Course Cards -->
+            <div class="my-courses-grid" id="courseGrid">
+
+
+                <!-- Course 1 -->
+                <article class="my-course-card"
+                    data-status="progress"
+                    data-progress="68"
+                    data-name="Complete Web Development">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+                        alt="Web development workspace"
+                    >
+
+                    <div class="my-course-content">
+
+                        <span class="course-category">DEVELOPMENT</span>
+
+                        <h3>Complete Web Development</h3>
+
+                        <p>
+                            Master HTML, CSS, JavaScript and
+                            responsive website development.
+                        </p>
+
+                        <div class="course-instructor">
+                            Instructor: Madhan Raj
+                        </div>
+
+                        <div class="course-progress-info">
+                            <strong>68%</strong>
+                            <span>8 / 12 Modules</span>
+                        </div>
+
+                        <div class="learning-progress-track">
+                            <span style="width: 68%"></span>
+                        </div>
+
+                        <a href="course-details.html">Continue Course →</a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Course 2 -->
+                <article class="my-course-card"
+                    data-status="progress"
+                    data-progress="42"
+                    data-name="Python for Data Science">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700"
+                        alt="Data science analytics"
+                    >
+
+                    <div class="my-course-content">
+
+                        <span class="course-category">DATA & ANALYTICS</span>
+
+                        <h3>Python for Data Science</h3>
+
+                        <p>
+                            Explore Python programming, data analysis
+                            and machine learning.
+                        </p>
+
+                        <div class="course-instructor">
+                            Instructor: Perumal
+                        </div>
+
+                        <div class="course-progress-info">
+                            <strong>42%</strong>
+                            <span>4 / 10 Modules</span>
+                        </div>
+
+                        <div class="learning-progress-track">
+                            <span style="width: 42%"></span>
+                        </div>
+
+                        <a href="course-details.html">Continue Course →</a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Course 3 -->
+                <article class="my-course-card"
+                    data-status="progress"
+                    data-progress="81"
+                    data-name="UI UX Design Fundamentals">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=700"
+                        alt="UI UX design workspace"
+                    >
+
+                    <div class="my-course-content">
+
+                        <span class="course-category">DESIGN</span>
+
+                        <h3>UI/UX Design Fundamentals</h3>
+
+                        <p>
+                            Learn wireframing, interface design
+                            and user experience principles.
+                        </p>
+
+                        <div class="course-instructor">
+                            Instructor: Gopi
+                        </div>
+
+                        <div class="course-progress-info">
+                            <strong>81%</strong>
+                            <span>7 / 8 Modules</span>
+                        </div>
+
+                        <div class="learning-progress-track">
+                            <span style="width: 81%"></span>
+                        </div>
+
+                        <a href="course-details.html">Continue Course →</a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Course 4 -->
+                <article class="my-course-card"
+                    data-status="completed"
+                    data-progress="100"
+                    data-name="Artificial Intelligence Basics">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=700"
+                        alt="Artificial intelligence technology"
+                    >
+
+                    <div class="my-course-content">
+
+                        <span class="course-category">TECHNOLOGY</span>
+
+                        <h3>Artificial Intelligence Basics</h3>
+
+                        <p>
+                            Understand AI concepts, machine learning
+                            and real-world applications.
+                        </p>
+
+                        <div class="course-instructor">
+                            Instructor: Ram
+                        </div>
+
+                        <div class="course-progress-info">
+                            <strong>Completed</strong>
+                            <span>10 / 10 Modules</span>
+                        </div>
+
+                        <div class="learning-progress-track">
+                            <span style="width: 100%"></span>
+                        </div>
+
+                        <a href="course-details.html">Review Course →</a>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+            <!-- Empty Search Result -->
+            <p class="no-courses-message" id="noCoursesMessage" hidden>
+                No courses found. Try another search or filter.
+            </p>
+
+        </section>
+
+
+        <!-- 5. Learning Activity -->
+        <section class="learning-activity">
+
+            <div class="learning-section-heading">
+
+                <span class="learning-section-tag">STAY CONSISTENT</span>
+
+                <h2>Your Learning Activity</h2>
+
+                <p>
+                    Build a consistent learning routine
+                    and stay focused on your goals.
+                </p>
+
+            </div>
+
+
+            <div class="activity-layout">
+
+
+                <!-- Weekly Goal -->
+                <div class="weekly-goal-card">
+
+                    <span class="activity-label">WEEKLY LEARNING GOAL</span>
+
+                    <h3>You're making progress!</h3>
+
+                    <p>
+                        Keep learning consistently.
+                        You're close to achieving this week's target.
+                    </p>
+
+                    <div class="goal-progress-circle">
+                        <div class="goal-circle-inner">
+                            <strong>75%</strong>
+                            <span>Completed</span>
+                        </div>
+                    </div>
+
+                    <div class="goal-hours">
+                        <strong>3 / 4 Hours</strong>
+                        <span>Weekly learning target</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Weekly Activity -->
+                <div class="weekly-activity-card">
+
+                    <h3>Weekly Learning Activity</h3>
+
+                    <p>Your sample learning activity throughout the week.</p>
+
+                    <div class="activity-days">
+
+                        <div class="activity-day">
+                            <div class="activity-bar">
+                                <span style="height: 40%"></span>
+                            </div>
+                            <small>Mon</small>
+                        </div>
+
+                        <div class="activity-day">
+                            <div class="activity-bar">
+                                <span style="height: 75%"></span>
+                            </div>
+                            <small>Tue</small>
+                        </div>
+
+                        <div class="activity-day">
+                            <div class="activity-bar">
+                                <span style="height: 55%"></span>
+                            </div>
+                            <small>Wed</small>
+                        </div>
+
+                        <div class="activity-day">
+                            <div class="activity-bar">
+                                <span style="height: 90%"></span>
+                            </div>
+                            <small>Thu</small>
+                        </div>
+
+                        <div class="activity-day">
+                            <div class="activity-bar">
+                                <span style="height: 65%"></span>
+                            </div>
+                            <small>Fri</small>
+                        </div>
+
+                        <div class="activity-day">
+                            <div class="activity-bar">
+                                <span style="height: 30%"></span>
+                            </div>
+                            <small>Sat</small>
+                        </div>
+
+                        <div class="activity-day">
+                            <div class="activity-bar">
+                                <span style="height: 10%"></span>
+                            </div>
+                            <small>Sun</small>
+                        </div>
+
+                    </div>
+
+                    <div class="activity-footer">
+                        <span>Keep up your learning streak!</span>
+                        <strong>🔥 5 Day Streak</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 6. Explore More Courses -->
+        <section class="learning-cta">
+
+            <h2>Ready for Your Next Learning Adventure?</h2>
+
+            <p>
+                Discover new subjects, expand your knowledge
+                and unlock more opportunities with NEXORA.
+            </p>
+
+            <a href="courses.html">Explore More Courses →</a>
+
+        </section>
+
     </main>
 
+
+    <!-- Footer -->
     <footer>
         <p>&copy; 2026 NEXORA. All rights reserved.</p>
     </footer>
+
 </body>
 
 </html>

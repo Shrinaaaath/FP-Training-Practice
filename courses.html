@@ -11,6 +11,7 @@
 
 <body class="courses-page">
 
+    <!-- Header -->
     <header>
         <h1>NEXORA</h1>
 
@@ -25,21 +26,46 @@
 
     <main>
 
-        <section>
-            <h2>Explore Courses</h2>
-            <p>Discover new skills and find the right course for your future.</p>
+        <!-- Hero Section -->
+        <section class="catalog-hero">
+            <div class="catalog-hero-content">
+                <span class="catalog-tag">EXPLORE YOUR POTENTIAL</span>
 
-            <!-- Search -->
-            <form>
-                <input type="search" placeholder="Search for courses...">
-                <button type="submit">Search</button>
-            </form>
+                <h2>Explore Courses</h2>
+
+                <p>
+                    Discover new skills, learn from industry experts
+                    and find the right course to shape your future.
+                </p>
+
+                <form class="course-search">
+                    <input
+                        type="search"
+                        placeholder="Search for courses..."
+                        aria-label="Search for courses"
+                    >
+                    <button type="submit">Search Courses</button>
+                </form>
+
+                <div class="catalog-highlights">
+                    <span>✓ Expert Instructors</span>
+                    <span>✓ Practical Learning</span>
+                    <span>✓ Career-focused Skills</span>
+                </div>
+            </div>
         </section>
 
-        <section>
-            <h2>Course Categories</h2>
 
-            <ul>
+        <!-- Course Categories -->
+        <section class="categories-section">
+
+            <div class="catalog-heading">
+                <span class="section-tag">FIND YOUR INTEREST</span>
+                <h2>Course Categories</h2>
+                <p>Choose a learning path that matches your interests.</p>
+            </div>
+
+            <ul class="category-list">
                 <li>Web Development</li>
                 <li>Data Science</li>
                 <li>UI/UX Design</li>
@@ -47,51 +73,195 @@
                 <li>Digital Marketing</li>
                 <li>Business & Management</li>
             </ul>
+
         </section>
 
-        <section>
-            <h2>Available Courses</h2>
 
-            <article>
-                <h3>Complete Web Development</h3>
-                <p>Learn HTML, CSS, JavaScript and modern web development.</p>
-                <p>Instructor: Madhan Raj</p>
-                <p>Duration: 12 Weeks</p>
-                <p>Level: Beginner</p>
-                <a href="course-details.html">View Course</a>
-            </article>
+        <!-- Available Courses -->
+        <section class="available-courses">
 
-            <article>
-                <h3>Python for Data Science</h3>
-                <p>Explore Python, data analysis and machine learning.</p>
-                <p>Instructor: Perumal</p>
-                <p>Duration: 10 Weeks</p>
-                <p>Level: Intermediate</p>
-                <a href="course-details.html">View Course</a>
-            </article>
+            <div class="catalog-heading">
+                <span class="section-tag">START LEARNING TODAY</span>
+                <h2>Available Courses</h2>
+                <p>
+                    Explore our carefully designed courses
+                    and take the next step in your learning journey.
+                </p>
+            </div>
 
-            <article>
-                <h3>UI/UX Design Fundamentals</h3>
-                <p>Learn user interface design and user experience principles.</p>
-                <p>Instructor: Gopi</p>
-                <p>Duration: 8 Weeks</p>
-                <p>Level: Beginner</p>
-                <a href="course-details.html">View Course</a>
-            </article>
+            <div class="catalog-grid">
 
-            <article>
-                <h3>Artificial Intelligence Basics</h3>
-                <p>Understand AI concepts and their real-world applications.</p>
-                <p>Instructor: Ram
-                <p>Duration: 10 Weeks</p>
-                <p>Level: Beginner</p>
-                <a href="course-details.html">View Course</a>
-            </article>
+                <!-- Course 1 -->
+                <article class="catalog-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+                        alt="Web development workspace"
+                    >
 
+                    <div class="catalog-card-content">
+                        <span class="course-category">DEVELOPMENT</span>
+                        <h3>Complete Web Development</h3>
+
+                        <p>
+                            Learn HTML, CSS, JavaScript and modern
+                            web development to build responsive websites.
+                        </p>
+
+                        <div class="course-meta">
+                            <span>Instructor: Madhan Raj</span>
+                            <span>12 Weeks · Beginner</span>
+                        </div>
+
+<a href="course-details.html?course=web">View Course</a>                    </div>
+                </article>
+
+
+                <!-- Course 2 -->
+                <article class="catalog-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700"
+                        alt="Data science analytics dashboard"
+                    >
+
+                    <div class="catalog-card-content">
+                        <span class="course-category">DATA & ANALYTICS</span>
+                        <h3>Python for Data Science</h3>
+
+                        <p>
+                            Explore Python, data analysis and machine
+                            learning to discover meaningful insights.
+                        </p>
+
+                        <div class="course-meta">
+                            <span>Instructor: Perumal</span>
+                            <span>10 Weeks · Intermediate</span>
+                        </div>
+
+<a href="course-details.html?course=data">View Course</a>                    </div>
+                </article>
+
+
+                <!-- Course 3 -->
+                <article class="catalog-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=700"
+                        alt="UI UX design workspace"
+                    >
+
+                    <div class="catalog-card-content">
+                        <span class="course-category">DESIGN</span>
+                        <h3>UI/UX Design Fundamentals</h3>
+
+                        <p>
+                            Learn user interface design, wireframing
+                            and user experience principles.
+                        </p>
+
+                        <div class="course-meta">
+                            <span>Instructor: Gopi</span>
+                            <span>8 Weeks · Beginner</span>
+                        </div>
+
+<a href="course-details.html?course=design">View Course</a>                    </div>
+                </article>
+
+
+                <!-- Course 4 -->
+                <article class="catalog-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=700"
+                        alt="Artificial intelligence technology"
+                    >
+
+                    <div class="catalog-card-content">
+                        <span class="course-category">TECHNOLOGY</span>
+                        <h3>Artificial Intelligence Basics</h3>
+
+                        <p>
+                            Understand artificial intelligence,
+                            machine learning and real-world applications.
+                        </p>
+
+                        <div class="course-meta">
+                            <span>Instructor: Ram</span>
+                            <span>10 Weeks · Beginner</span>
+                        </div>
+
+<a href="course-details.html?course=ai">View Course</a>                    </div>
+                </article>
+
+
+                <!-- Course 5 -->
+                <article class="catalog-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700"
+                        alt="Digital marketing analytics dashboard"
+                    >
+
+                    <div class="catalog-card-content">
+                        <span class="course-category">MARKETING</span>
+                        <h3>Digital Marketing Essentials</h3>
+
+                        <p>
+                            Learn SEO, social media marketing,
+                            content strategy and digital advertising.
+                        </p>
+
+                        <div class="course-meta">
+                            <span>Instructor: Expert Mentor</span>
+                            <span>8 Weeks · Beginner</span>
+                        </div>
+
+<a href="course-details.html?course=marketing">View Course</a>                    </div>
+                </article>
+
+
+                <!-- Course 6 -->
+                <article class="catalog-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700"
+                        alt="Business management and planning"
+                    >
+
+                    <div class="catalog-card-content">
+                        <span class="course-category">BUSINESS</span>
+                        <h3>Business & Management</h3>
+
+                        <p>
+                            Develop leadership, strategic planning,
+                            project management and business skills.
+                        </p>
+
+                        <div class="course-meta">
+                            <span>Instructor: Expert Mentor</span>
+                            <span>10 Weeks · Beginner</span>
+                        </div>
+
+<a href="course-details.html?course=business">View Course</a>                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- Call to Action -->
+        <section class="catalog-cta">
+            <h2>Ready to Start Learning?</h2>
+
+            <p>
+                Take the first step towards your goals.
+                Explore courses and start building your future with NEXORA.
+            </p>
+
+            <a href="login.html" class="catalog-cta-btn">
+                Get Started
+            </a>
         </section>
 
     </main>
 
+
+    <!-- Footer -->
     <footer>
         <p>&copy; 2026 NEXORA. All rights reserved.</p>
     </footer>

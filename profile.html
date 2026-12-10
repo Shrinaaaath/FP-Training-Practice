@@ -1,16 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile - NEXORA</title>
+    <title>My Profile - NEXORA</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body class="profile-page">
+
+    <!-- Header -->
     <header>
         <h1>NEXORA</h1>
+
         <nav>
             <a href="index.html">Home</a>
             <a href="courses.html">Courses</a>
@@ -20,53 +24,189 @@
         </nav>
     </header>
 
+
     <main>
-        <section class="dashboard-header">
+
+        <!-- Profile Hero -->
+        <section class="dashboard-header profile-hero">
+            <span class="profile-hero-tag">YOUR PERSONAL SPACE</span>
+
             <h2>My Profile</h2>
-            <p>Manage your personal information and account preferences.</p>
+
+            <p>
+                Manage your personal information, explore your learning interests
+                and customize your NEXORA experience.
+            </p>
         </section>
 
-        <section>
+
+        <!-- Profile Dashboard -->
+        <section class="profile-content-section">
+
             <div class="profile-layout">
+
+                <!-- Left: Profile Overview -->
                 <aside class="profile-card">
-                    <div class="avatar" aria-hidden="true">SV</div>
+
+                    <div class="avatar" aria-hidden="true">
+                        SV
+                    </div>
+
                     <h3>Sameer</h3>
-                    <p>sameer@example.com</p>
+
+                    <span class="profile-role">Student Learner</span>
+
+                    <p class="profile-email">
+                        sameer@example.com
+                    </p>
+
+                    <div class="profile-divider"></div>
+
+                    <div class="profile-intro">
+                        <h4>About Me</h4>
+
+                        <p>
+                            Passionate about technology, programming
+                            and building modern digital experiences.
+                            Always interested in learning new skills
+                            and exploring innovative ideas.
+                        </p>
+                    </div>
+
+
+                    <!-- Account Information -->
+                    <div class="profile-info">
+
+                        <div class="profile-info-item">
+                            <span>Account Type</span>
+                            <strong>Student</strong>
+                        </div>
+
+                        <div class="profile-info-item">
+                            <span>Location</span>
+                            <strong>Tamil Nadu, India</strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Learning Interests -->
+                    <div class="profile-interests">
+
+                        <h4>Learning Interests</h4>
+
+                        <div class="interest-tags">
+                            <span>Web Development</span>
+                            <span>Programming</span>
+                            <span>Technology</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Learning Goal -->
+                    <div class="profile-goal-card">
+
+                        <span>MY LEARNING GOAL</span>
+
+                        <h4>Become a Full-Stack Developer</h4>
+
+                        <p>
+                            Building strong technical skills
+                            and developing real-world projects.
+                        </p>
+
+                    </div>
+
                 </aside>
 
+
+                <!-- Right: Personal Details -->
                 <div class="profile-form">
-                    <h3>Personal Details</h3>
+
+                    <div class="profile-form-heading">
+                        <span class="section-tag">ACCOUNT SETTINGS</span>
+
+                        <h3>Personal Details</h3>
+
+                        <p>
+                            Update your information to keep your
+                            profile accurate and up to date.
+                        </p>
+                    </div>
+
+
                     <form>
+
                         <label>
                             Full Name
-                            <input type="text" name="name" value="Sameer">
+                            <input
+                                type="text"
+                                name="name"
+                                value="Sameer"
+                            >
                         </label>
+
+
                         <label>
                             Email Address
-                            <input type="email" name="email" value="sameer@example.com">
+                            <input
+                                type="email"
+                                name="email"
+                                value="sameer@example.com"
+                            >
                         </label>
+
+
                         <label>
                             Phone Number
-                            <input type="tel" name="phone" value="+1 555 0123">
+                            <input
+                                type="tel"
+                                name="phone"
+                                value="+1 555 0123"
+                            >
                         </label>
+
+
                         <label>
                             Location
-                            <input type="text" name="location" value="Tamil Nadu, India">
+                            <input
+                                type="text"
+                                name="location"
+                                value="Tamil Nadu, India"
+                            >
                         </label>
+
+
                         <label class="full-width">
                             Learning Goal
-                            <input type="text" name="goal" value="Become a full-stack developer">
+                            <input
+                                type="text"
+                                name="goal"
+                                value="Become a full-stack developer"
+                            >
                         </label>
-                        <button type="submit">Save Changes</button>
+
+
+                        <div class="profile-form-actions">
+                            <button type="submit">Save Changes</button>
+                            <span>Your profile information is displayed here.</span>
+                        </div>
+
                     </form>
+
                 </div>
+
             </div>
+
         </section>
+
     </main>
+
 
     <footer>
         <p>&copy; 2026 NEXORA. All rights reserved.</p>
     </footer>
-</body>
 
+</body>
 </html>
