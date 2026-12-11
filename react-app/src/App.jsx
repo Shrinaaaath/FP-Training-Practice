@@ -1,0 +1,29 @@
+import { Routes, Route } from "react-router-dom";
+import ScrollToTop from "./components/ScrollToTop.jsx";
+import Index from "./pages/index.jsx";
+import Courses from "./pages/courses.jsx";
+import CourseDetails from "./pages/course-details.jsx";
+import MyLearning from "./pages/my-learning.jsx";
+import Profile from "./pages/profile.jsx";
+import Login from "./pages/login.jsx";
+
+
+function App() {
+    return (
+        <>
+            <ScrollToTop />
+            <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/index.html" element={<Index />} />
+                <Route path="/courses.html" element={<Courses />} />
+                <Route path="/course-details.html" element={<CourseDetails />} />
+                <Route path="/my-learning.html" element={<MyLearning />} />
+                <Route path="/profile.html" element={<Profile />} />
+                <Route path="/login.html" element={<Login />} />
+                <Route path="*" element={<Index />} />
+            </Routes>
+        </>
+    );
+}
+
+export default App;
