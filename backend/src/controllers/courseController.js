@@ -18,7 +18,7 @@ export const listCourses = asyncHandler(async (req, res) => {
         filter.$or = [{ title: regex }, { category: regex }, { summary: regex }];
     }
 
-    const courses = await Course.find(filter).sort("order").select("-curriculum -outcomes -description");
+    const courses = await Course.find(filter).sort("order").select("-curriculum -outcomes -description -schedule");
     res.json({ courses });
 });
 

@@ -1671,6 +1671,194 @@ footer {
 }
 
 
+/* Course Schedule (week-by-week zigzag timeline) */
+
+.course-details-page .details-schedule {
+    padding: 65px 4% 80px;
+    background: #f8f9fd;
+}
+
+/* two columns: odd weeks on the left, even weeks on the right,
+   with the timeline line running down the middle */
+.course-details-page .schedule-timeline {
+    position: relative;
+    max-width: 1480px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    column-gap: 90px;
+    row-gap: 6px;
+}
+
+.course-details-page .schedule-timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    transform: translateX(-50%);
+    border-radius: 3px;
+    background: linear-gradient(#c8bfff, #e3e0f7);
+}
+
+.course-details-page .schedule-item {
+    position: relative;
+    grid-column: 1;
+    align-self: start;
+}
+
+.course-details-page .schedule-item:nth-child(even) {
+    grid-column: 2;
+    margin-top: 56px;
+}
+
+/* numbered circle sitting on the middle line */
+.course-details-page .schedule-marker {
+    position: absolute;
+    top: 22px;
+    z-index: 1;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 4px solid #f8f9fd;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(102, 87, 223, 0.3);
+}
+
+.course-details-page .schedule-item:nth-child(odd) .schedule-marker {
+    right: -68px;
+}
+
+.course-details-page .schedule-item:nth-child(even) .schedule-marker {
+    left: -68px;
+}
+
+.course-details-page .schedule-content {
+    position: relative;
+    padding: 26px 30px;
+    text-align: left;
+    border: 1px solid #e8e7f2;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 10px 28px rgba(30, 30, 80, 0.06);
+    transition: 0.25s ease;
+}
+
+/* short connector from the card to its circle */
+.course-details-page .schedule-content::before {
+    content: "";
+    position: absolute;
+    top: 44px;
+    width: 22px;
+    height: 2px;
+    background: #c8bfff;
+}
+
+.course-details-page .schedule-item:nth-child(odd) .schedule-content::before {
+    right: -22px;
+}
+
+.course-details-page .schedule-item:nth-child(even) .schedule-content::before {
+    left: -22px;
+}
+
+.course-details-page .schedule-content:hover {
+    transform: translateY(-4px);
+    border-color: #c8bfff;
+}
+
+.course-details-page .schedule-week {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.course-details-page .schedule-content h3 {
+    margin-bottom: 8px;
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.course-details-page .schedule-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.course-details-page .schedule-sessions {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.course-details-page .schedule-sessions li {
+    position: relative;
+    padding-left: 20px;
+    color: #42485b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.course-details-page .schedule-sessions li::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary);
+}
+
+
+/* Tablet and phone: one column, line on the left */
+
+@media (max-width: 900px) {
+
+    .course-details-page .schedule-timeline {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 20px;
+    }
+
+    .course-details-page .schedule-timeline::before {
+        left: 23px;
+    }
+
+    .course-details-page .schedule-item,
+    .course-details-page .schedule-item:nth-child(even) {
+        grid-column: 1;
+        margin-top: 0;
+        padding-left: 70px;
+    }
+
+    .course-details-page .schedule-item:nth-child(odd) .schedule-marker,
+    .course-details-page .schedule-item:nth-child(even) .schedule-marker {
+        left: 0;
+        right: auto;
+    }
+
+    .course-details-page .schedule-content::before {
+        display: none;
+    }
+
+}
+
+
 /* Enrollment CTA */
 
 .course-details-page .details-cta {
@@ -1757,6 +1945,7 @@ footer {
     .course-details-page .details-about,
     .course-details-page .details-learning,
     .course-details-page .details-curriculum,
+    .course-details-page .details-schedule,
     .course-details-page .details-cta {
         padding: 48px 6%;
     }

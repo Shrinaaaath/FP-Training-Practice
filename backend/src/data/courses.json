@@ -43,7 +43,129 @@
     "tag": "DEVELOPMENT",
     "thumbnail": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700",
     "summary": "Learn HTML, CSS, JavaScript and modern web development to build responsive websites.",
-    "totalModules": 12
+    "totalModules": 12,
+    "schedule": [
+      {
+        "week": 1,
+        "title": "Getting Started with the Web",
+        "description": "Understand how websites work and set up the tools you will use throughout the course.",
+        "sessions": [
+          "How browsers, servers and URLs work",
+          "Setting up VS Code and a project folder",
+          "Building and previewing your first web page"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "HTML Structure and Semantics",
+        "description": "Learn to structure content with headings, paragraphs, lists, links and images using meaningful HTML.",
+        "sessions": [
+          "Document structure and common tags",
+          "Semantic elements: header, main, section, footer",
+          "Practice: build a personal profile page"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "HTML Forms and Media",
+        "description": "Collect user input with forms and add images, audio and video to your pages.",
+        "sessions": [
+          "Form fields, labels and buttons",
+          "Embedding images, audio and video",
+          "Practice: a contact form and a gallery page"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "CSS Fundamentals",
+        "description": "Style your pages with selectors, colours, fonts and the box model.",
+        "sessions": [
+          "Selectors, classes and ids",
+          "Colours, typography and backgrounds",
+          "Margin, padding, border and the box model"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Layouts with Flexbox",
+        "description": "Arrange content in rows and columns and align it with Flexbox.",
+        "sessions": [
+          "Flex containers and flex items",
+          "Alignment, spacing and wrapping",
+          "Practice: build a navigation bar and card row"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "CSS Grid and Polish",
+        "description": "Create two-dimensional page layouts with Grid and add finishing touches.",
+        "sessions": [
+          "Grid rows, columns and areas",
+          "Hover effects, transitions and shadows",
+          "Practice: a full multi-section landing page"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "JavaScript Basics",
+        "description": "Begin programming with variables, data types and operators.",
+        "sessions": [
+          "Variables, strings, numbers and booleans",
+          "Operators and simple expressions",
+          "Running JavaScript in the browser console"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Conditions, Loops and Functions",
+        "description": "Control the flow of your programs and reuse code with functions.",
+        "sessions": [
+          "if / else conditions and comparisons",
+          "for and while loops",
+          "Writing and calling functions"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "DOM Manipulation and Events",
+        "description": "Make pages interactive by reacting to clicks and changing content with JavaScript.",
+        "sessions": [
+          "Selecting and changing page elements",
+          "Click, input and submit events",
+          "Practice: a to-do list and a form validator"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Responsive Web Design",
+        "description": "Make your websites adapt to mobile, tablet and desktop screens.",
+        "sessions": [
+          "Viewport and the mobile-first approach",
+          "Media queries and flexible units",
+          "Testing layouts on different screen sizes"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Final Project: Plan and Build",
+        "description": "Plan a complete website of your choice and build its main pages.",
+        "sessions": [
+          "Choosing a topic and sketching pages",
+          "Building the structure with HTML and CSS",
+          "Adding interactivity with JavaScript"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Final Project: Polish and Launch",
+        "description": "Refine your project, fix issues and present the finished website.",
+        "sessions": [
+          "Testing, debugging and accessibility checks",
+          "Making the site fully responsive",
+          "Project presentation and feedback"
+        ]
+      }
+    ]
   },
   {
     "slug": "data",
@@ -89,7 +211,109 @@
     "tag": "DATA & ANALYTICS",
     "thumbnail": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700",
     "summary": "Explore Python, data analysis and machine learning to discover meaningful insights.",
-    "totalModules": 10
+    "totalModules": 10,
+    "schedule": [
+      {
+        "week": 1,
+        "title": "Python Basics",
+        "description": "Start programming in Python with variables, data types and basic input and output.",
+        "sessions": [
+          "Installing Python and using notebooks",
+          "Variables, numbers, strings and operators",
+          "Practice: small calculation programs"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Control Flow and Collections",
+        "description": "Make decisions, repeat tasks and organise data with lists and dictionaries.",
+        "sessions": [
+          "Conditions and loops",
+          "Lists, tuples, sets and dictionaries",
+          "Writing reusable functions"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "NumPy for Numerical Data",
+        "description": "Work with arrays and fast numerical operations.",
+        "sessions": [
+          "Creating and reshaping arrays",
+          "Indexing, slicing and broadcasting",
+          "Practice: statistics on a sample dataset"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Data Analysis with Pandas",
+        "description": "Load, explore and summarise real datasets using DataFrames.",
+        "sessions": [
+          "Reading CSV files into DataFrames",
+          "Selecting, filtering and sorting data",
+          "Grouping and summarising results"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Data Cleaning",
+        "description": "Prepare messy data for analysis by fixing common problems.",
+        "sessions": [
+          "Finding and handling missing values",
+          "Removing duplicates and fixing data types",
+          "Practice: clean a raw dataset"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Exploratory Data Analysis",
+        "description": "Investigate a dataset to find patterns, outliers and relationships.",
+        "sessions": [
+          "Summary statistics and distributions",
+          "Correlations between variables",
+          "Asking questions and testing ideas with data"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Visualization Basics",
+        "description": "Turn numbers into clear charts with Matplotlib.",
+        "sessions": [
+          "Line, bar and scatter charts",
+          "Labels, colours and chart design",
+          "Choosing the right chart for the data"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Advanced Visualization and Reporting",
+        "description": "Create richer visuals and present your findings.",
+        "sessions": [
+          "Histograms, box plots and heatmaps",
+          "Visualizing with Seaborn",
+          "Practice: a one-page visual report"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Introduction to Machine Learning",
+        "description": "Understand how models learn from data and build your first predictions.",
+        "sessions": [
+          "Supervised vs unsupervised learning",
+          "Training and testing a simple model",
+          "Measuring accuracy and avoiding overfitting"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Capstone Project",
+        "description": "Combine everything you learned in an end-to-end data science project.",
+        "sessions": [
+          "Choosing a dataset and defining questions",
+          "Cleaning, analysing and visualizing",
+          "Presenting insights and a simple model"
+        ]
+      }
+    ]
   },
   {
     "slug": "design",
@@ -135,7 +359,89 @@
     "tag": "DESIGN",
     "thumbnail": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=700",
     "summary": "Learn user interface design, wireframing and user experience principles.",
-    "totalModules": 8
+    "totalModules": 8,
+    "schedule": [
+      {
+        "week": 1,
+        "title": "Introduction to UI/UX",
+        "description": "Learn what UI and UX are and how good design solves real problems.",
+        "sessions": [
+          "UI vs UX and the design process",
+          "Principles of user-centred design",
+          "Analysing apps you use every day"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "User Research",
+        "description": "Discover who your users are and what they need.",
+        "sessions": [
+          "Interviews, surveys and observation",
+          "Writing research questions",
+          "Summarising findings into insights"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Personas and User Journeys",
+        "description": "Turn research into personas and map how users move through a product.",
+        "sessions": [
+          "Creating user personas",
+          "Mapping user journeys and pain points",
+          "Defining the problem to solve"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Wireframing",
+        "description": "Sketch the structure of screens before adding visual design.",
+        "sessions": [
+          "Paper sketches and low-fidelity wireframes",
+          "Layout, grids and information hierarchy",
+          "Practice: wireframe a mobile app flow"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Visual Design",
+        "description": "Apply colour, typography and spacing to create a clear visual style.",
+        "sessions": [
+          "Colour theory and palettes",
+          "Typography and visual hierarchy",
+          "Spacing, alignment and consistency"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "UI Components and Style Guides",
+        "description": "Build reusable buttons, forms and cards and document your design choices.",
+        "sessions": [
+          "Designing buttons, inputs and cards",
+          "Building a simple style guide",
+          "Designing accessible interfaces"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Prototyping",
+        "description": "Turn your designs into clickable, interactive prototypes.",
+        "sessions": [
+          "Linking screens into a flow",
+          "Transitions and interactions",
+          "Practice: prototype your app idea"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Usability Testing and Portfolio",
+        "description": "Test your prototype with real users and present your work.",
+        "sessions": [
+          "Planning and running usability tests",
+          "Improving the design from feedback",
+          "Presenting your case study"
+        ]
+      }
+    ]
   },
   {
     "slug": "ai",
@@ -181,7 +487,109 @@
     "tag": "TECHNOLOGY",
     "thumbnail": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=700",
     "summary": "Understand artificial intelligence, machine learning and real-world applications.",
-    "totalModules": 10
+    "totalModules": 10,
+    "schedule": [
+      {
+        "week": 1,
+        "title": "What is Artificial Intelligence?",
+        "description": "Understand what AI is, where it came from and where it is used.",
+        "sessions": [
+          "A short history of AI",
+          "AI, machine learning and deep learning",
+          "AI examples in everyday life"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Data: The Fuel of AI",
+        "description": "Learn how data is collected, prepared and used by intelligent systems.",
+        "sessions": [
+          "Types of data and data quality",
+          "Features and labels",
+          "Bias in data"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Machine Learning Fundamentals",
+        "description": "Explore how machines learn patterns from examples.",
+        "sessions": [
+          "Training, testing and validation",
+          "The machine learning workflow",
+          "Overfitting and underfitting"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Supervised Learning",
+        "description": "Predict outcomes from labelled data with classification and regression.",
+        "sessions": [
+          "Regression and classification",
+          "Decision trees and nearest neighbours",
+          "Practice: build a simple predictor"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Unsupervised Learning",
+        "description": "Find hidden structure in data without labels.",
+        "sessions": [
+          "Clustering and k-means",
+          "Dimensionality reduction ideas",
+          "Practice: group customers by behaviour"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Neural Networks",
+        "description": "Understand how artificial neurons and layers work together.",
+        "sessions": [
+          "Neurons, weights and activation",
+          "How networks learn from errors",
+          "Hands-on with a small network"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Deep Learning Basics",
+        "description": "See how deep networks power image and speech recognition.",
+        "sessions": [
+          "Deep networks and layers",
+          "Convolutional networks for images",
+          "Using pre-trained models"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Natural Language Processing",
+        "description": "Discover how computers read, understand and generate human language.",
+        "sessions": [
+          "Text processing and tokens",
+          "Sentiment analysis and chatbots",
+          "Language models in practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "AI in the Real World",
+        "description": "Explore how AI is used in healthcare, education, business and technology.",
+        "sessions": [
+          "Industry case studies",
+          "Recommendation systems and automation",
+          "Opportunities and limitations of AI"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Ethics and Capstone",
+        "description": "Think about responsible AI and present a small project.",
+        "sessions": [
+          "Fairness, privacy and safety in AI",
+          "Planning an AI project idea",
+          "Final presentation and discussion"
+        ]
+      }
+    ]
   },
   {
     "slug": "marketing",
@@ -227,7 +635,89 @@
     "tag": "MARKETING",
     "thumbnail": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700",
     "summary": "Learn SEO, social media marketing, content strategy and digital advertising.",
-    "totalModules": 8
+    "totalModules": 8,
+    "schedule": [
+      {
+        "week": 1,
+        "title": "Digital Marketing Foundations",
+        "description": "Understand digital channels, goals and how audiences behave online.",
+        "sessions": [
+          "Overview of digital marketing channels",
+          "Setting goals and measuring success",
+          "Understanding your target audience"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "SEO Foundations",
+        "description": "Learn how search engines work and how people search.",
+        "sessions": [
+          "How search engines rank pages",
+          "Keyword research",
+          "Practice: build a keyword list"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "On-Page SEO and Content Optimisation",
+        "description": "Improve pages so that they are easier to find.",
+        "sessions": [
+          "Titles, headings and meta descriptions",
+          "Content structure and internal links",
+          "Practice: optimise a sample page"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Social Media Marketing",
+        "description": "Choose the right platforms and build a presence.",
+        "sessions": [
+          "Comparing major social platforms",
+          "Profile setup and brand voice",
+          "Practice: plan a first week of posts"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Audience Engagement and Content Calendar",
+        "description": "Grow and engage an audience with consistent content.",
+        "sessions": [
+          "Content types and formats",
+          "Building a monthly content calendar",
+          "Responding to comments and community"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Content Marketing and Email",
+        "description": "Create valuable content and reach people directly.",
+        "sessions": [
+          "Blogging and storytelling",
+          "Email marketing basics",
+          "Practice: write a short newsletter"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Online Advertising",
+        "description": "Plan and manage paid campaigns on search and social platforms.",
+        "sessions": [
+          "Search ads and social ads",
+          "Budgets, targeting and ad copy",
+          "Practice: design an ad campaign"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Marketing Analytics and Campaign Project",
+        "description": "Measure results and present a complete campaign plan.",
+        "sessions": [
+          "Key metrics: reach, clicks and conversions",
+          "Reading analytics dashboards",
+          "Final campaign presentation"
+        ]
+      }
+    ]
   },
   {
     "slug": "business",
@@ -273,6 +763,108 @@
     "tag": "BUSINESS",
     "thumbnail": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700",
     "summary": "Develop leadership, strategic planning, project management and business skills.",
-    "totalModules": 10
+    "totalModules": 10,
+    "schedule": [
+      {
+        "week": 1,
+        "title": "Introduction to Business",
+        "description": "Learn how businesses work and create value.",
+        "sessions": [
+          "Types of businesses",
+          "Products, customers and revenue",
+          "How companies make money"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Organisations and Business Models",
+        "description": "Understand how companies are structured and how they earn.",
+        "sessions": [
+          "Organisational structures",
+          "Business model basics",
+          "Case study: a well-known company"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Leadership Styles",
+        "description": "Explore different leadership approaches and when to use them.",
+        "sessions": [
+          "Common leadership styles",
+          "Motivating people",
+          "Reflecting on your own leadership style"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Team Building and Management",
+        "description": "Learn how to build, organise and support effective teams.",
+        "sessions": [
+          "Stages of team development",
+          "Delegation and accountability",
+          "Handling conflict in teams"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Business Strategy and Goals",
+        "description": "Set clear goals and plan how to reach them.",
+        "sessions": [
+          "Vision, mission and objectives",
+          "SMART goals",
+          "Practice: write a one-page strategy"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Competitive Analysis",
+        "description": "Study the market and competitors to find your advantage.",
+        "sessions": [
+          "SWOT analysis",
+          "Understanding customers and competitors",
+          "Practice: analyse a real market"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Project Planning",
+        "description": "Plan projects from idea to delivery.",
+        "sessions": [
+          "Project scope, goals and timelines",
+          "Breaking work into tasks",
+          "Creating a simple project plan"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Task Allocation and Resources",
+        "description": "Assign work and manage time, people and budget.",
+        "sessions": [
+          "Assigning tasks and responsibilities",
+          "Managing time and budgets",
+          "Tracking progress and risks"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Decision-Making and Problem-Solving",
+        "description": "Make better decisions using clear frameworks.",
+        "sessions": [
+          "Decision-making frameworks",
+          "Analysing problems and options",
+          "Practice: solve a business case"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Communication and Capstone",
+        "description": "Communicate clearly and present a complete business plan.",
+        "sessions": [
+          "Professional communication and presentations",
+          "Negotiation and feedback",
+          "Final business plan presentation"
+        ]
+      }
+    ]
   }
 ]

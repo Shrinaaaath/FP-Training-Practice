@@ -62,6 +62,7 @@ function CourseDetails() {
 
     const outcomes = course ? course.outcomes : [];
     const curriculum = course ? course.curriculum : [];
+    const schedule = course && course.schedule ? course.schedule : [];
 
     return (
         <>
@@ -170,6 +171,44 @@ function CourseDetails() {
                     </div>
 
                 </section>
+
+
+                {/* Course Schedule */}
+                {schedule.length > 0 && (
+                <section className="details-schedule">
+
+                    <div className="details-section-heading">
+
+                        <span className="section-tag">COURSE PLANNER</span>
+
+                        <h2>Course Schedule</h2>
+
+                        <p>{"A week-by-week plan for the " + course.duration.toLowerCase() + " of this course."}</p>
+
+                    </div>
+
+                    <div className="schedule-timeline" id="course-schedule">
+                        {schedule.map((item) => (
+                            <div className="schedule-item" key={item.week}>
+                                <span className="schedule-marker">{item.week}</span>
+
+                                <div className="schedule-content">
+                                    <span className="schedule-week">WEEK {String(item.week).padStart(2, "0")}</span>
+                                    <h3>{item.title}</h3>
+                                    <p>{item.description}</p>
+
+                                    <ul className="schedule-sessions">
+                                        {item.sessions.map((session) => (
+                                            <li key={session}>{session}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                </section>
+                )}
 
 
                 {/* Enrollment CTA */}

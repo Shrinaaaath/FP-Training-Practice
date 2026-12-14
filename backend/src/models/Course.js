@@ -22,6 +22,17 @@ const courseSchema = new mongoose.Schema(
 
         outcomes: [String],
         curriculum: [{ title: String, description: String, _id: false }],
+
+        // Week-by-week plan shown on the course details page
+        schedule: [
+            {
+                week: Number,
+                title: String,
+                description: String,
+                sessions: [String],
+                _id: false,
+            },
+        ],
     },
     { timestamps: true }
 );
