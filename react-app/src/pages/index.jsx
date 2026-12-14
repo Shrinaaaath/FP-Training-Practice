@@ -1,7 +1,9 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import usePage from "../components/usePage.js";
+import { api } from "../js/api.js";
 
 const highlights = [
     { icon: "✦", text: "Expert-Led Learning" },
@@ -27,36 +29,21 @@ const features = [
     },
 ];
 
-const popularCourses = [
-    {
-        img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500",
-        alt: "Web Development",
-        category: "DEVELOPMENT",
-        title: "Web Development",
-        text: "Learn HTML, CSS and JavaScript to build responsive and interactive websites from scratch.",
-    },
-    {
-        img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500",
-        alt: "Data Science",
-        category: "DATA & ANALYTICS",
-        title: "Data Science",
-        text: "Explore Python, data analysis and visualization to discover meaningful insights from data.",
-    },
-    {
-        img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500",
-        alt: "UI UX Design",
-        category: "DESIGN",
-        title: "UI/UX Design",
-        text: "Discover interface design, wireframing and user experience principles to create engaging digital products.",
-    },
-];
-
 function Index() {
     usePage({
         title: "NEXORA - Learn Beyond Limits",
         bodyClass: "home-page",
         viewport: false,
     });
+
+    // Popular Courses: the first three courses from the backend (MongoDB)
+    const [popularCourses, setPopularCourses] = useState([]);
+
+    useEffect(() => {
+        api("/courses")
+            .then((data) => setPopularCourses(data.courses.slice(0, 3)))
+            .catch(() => {});
+    }, []);
 
     return (
         <>
@@ -145,17 +132,17 @@ function Index() {
 
                     <div className="courses-container">
                         {popularCourses.map((course) => (
-                            <article className="course-card" key={course.title}>
+                            <article className="course-card" key={course.slug}>
 
-                                <img src={course.img} alt={course.alt} />
+                                <img src={course.thumbnail} alt={course.category} />
 
                                 <div className="course-content">
 
-                                    <span className="course-category">{course.category}</span>
+                                    <span className="course-category">{course.tag}</span>
 
-                                    <h3>{course.title}</h3>
+                                    <h3>{course.category}</h3>
 
-                                    <p>{course.text}</p>
+                                    <p>{course.summary}</p>
 
                                     <Link to="/courses.html" className="course-link">
                                         Explore Course →

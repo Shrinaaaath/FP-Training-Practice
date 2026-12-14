@@ -1,4 +1,4 @@
-// Login page helpers (validation + local JSON storage).
+// Login page helpers (form validation).
 // Same functions and names as the original js/login.js.
 
 export function isValidEmail(email) {
@@ -35,16 +35,4 @@ export function isValidCountry(value) {
     return countries.some(function (c) {
         return c.toLowerCase() === value.toLowerCase();
     });
-}
-
-// ---- Local storage (JSON) helpers ----
-export function getUsers() {
-    return JSON.parse(localStorage.getItem("users")) || [];
-}
-
-export function getStoredData() {
-    return {
-        users: getUsers(),
-        currentUser: JSON.parse(localStorage.getItem("currentUser"))
-    };
 }

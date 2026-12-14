@@ -1,7 +1,9 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import usePage from "../components/usePage.js";
+import { api } from "../js/api.js";
 
 const categories = [
     "Web Development",
@@ -12,75 +14,40 @@ const categories = [
     "Business & Management",
 ];
 
-const catalogCourses = [
-    {
-        key: "web",
-        img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700",
-        alt: "Web development workspace",
-        category: "DEVELOPMENT",
-        title: "Complete Web Development",
-        text: "Learn HTML, CSS, JavaScript and modern web development to build responsive websites.",
-        instructor: "Instructor: Madhan Raj",
-        duration: "12 Weeks · Beginner",
-    },
-    {
-        key: "data",
-        img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700",
-        alt: "Data science analytics dashboard",
-        category: "DATA & ANALYTICS",
-        title: "Python for Data Science",
-        text: "Explore Python, data analysis and machine learning to discover meaningful insights.",
-        instructor: "Instructor: Pradeep",
-        duration: "10 Weeks · Intermediate",
-    },
-    {
-        key: "design",
-        img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=700",
-        alt: "UI UX design workspace",
-        category: "DESIGN",
-        title: "UI/UX Design Fundamentals",
-        text: "Learn user interface design, wireframing and user experience principles.",
-        instructor: "Instructor: Jeydev",
-        duration: "8 Weeks · Beginner",
-    },
-    {
-        key: "ai",
-        img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=700",
-        alt: "Artificial intelligence technology",
-        category: "TECHNOLOGY",
-        title: "Artificial Intelligence Basics",
-        text: "Understand artificial intelligence, machine learning and real-world applications.",
-        instructor: "Instructor: Ram",
-        duration: "10 Weeks · Beginner",
-    },
-    {
-        key: "marketing",
-        img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700",
-        alt: "Digital marketing analytics dashboard",
-        category: "MARKETING",
-        title: "Digital Marketing Essentials",
-        text: "Learn SEO, social media marketing, content strategy and digital advertising.",
-        instructor: "Instructor: Rishi",
-        duration: "8 Weeks · Beginner",
-    },
-    {
-        key: "business",
-        img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700",
-        alt: "Business management and planning",
-        category: "BUSINESS",
-        title: "Business & Management",
-        text: "Develop leadership, strategic planning, project management and business skills.",
-        instructor: "Instructor: Rahul",
-        duration: "10 Weeks · Beginner",
-    },
-];
-
 function Courses() {
     usePage({
         title: "Explore Courses - NEXORA",
         bodyClass: "courses-page",
         viewport: true,
     });
+
+    // Courses and categories come from the backend (MongoDB)
+    const [courseList, setCourseList] = useState([]);
+    const [categoryList, setCategoryList] = useState(categories);
+    const [searchText, setSearchText] = useState("");
+    const [searchTerm, setSearchTerm] = useState("");
+    const [status, setStatus] = useState("loading");
+
+    useEffect(() => {
+        api("/courses/categories")
+            .then((data) => setCategoryList(data.categories))
+            .catch(() => {});
+    }, []);
+
+    useEffect(() => {
+        setStatus("loading");
+        api("/courses?search=" + encodeURIComponent(searchTerm))
+            .then((data) => {
+                setCourseList(data.courses);
+                setStatus("done");
+            })
+            .catch(() => setStatus("error"));
+    }, [searchTerm]);
+
+    function handleSearch(e) {
+        e.preventDefault();
+        setSearchTerm(searchText.trim());
+    }
 
     return (
         <>
@@ -101,11 +68,13 @@ function Courses() {
                             and find the right course to shape your future.
                         </p>
 
-                        <form className="course-search">
+                        <form className="course-search" onSubmit={handleSearch}>
                             <input
                                 type="search"
                                 placeholder="Search for courses..."
                                 aria-label="Search for courses"
+                                value={searchText}
+                                onChange={(e) => setSearchText(e.target.value)}
                             />
                             <button type="submit">Search Courses</button>
                         </form>
@@ -129,7 +98,7 @@ function Courses() {
                     </div>
 
                     <ul className="category-list">
-                        {categories.map((category) => (
+                        {categoryList.map((category) => (
                             <li key={category}>{category}</li>
                         ))}
                     </ul>
@@ -150,26 +119,34 @@ function Courses() {
                     </div>
 
                     <div className="catalog-grid">
-                        {catalogCourses.map((course) => (
-                            <article className="catalog-card" key={course.key}>
-                                <img src={course.img} alt={course.alt} />
+                        {courseList.map((course) => (
+                            <article className="catalog-card" key={course.slug}>
+                                <img src={course.thumbnail} alt={course.title} />
 
                                 <div className="catalog-card-content">
-                                    <span className="course-category">{course.category}</span>
+                                    <span className="course-category">{course.tag}</span>
                                     <h3>{course.title}</h3>
 
-                                    <p>{course.text}</p>
+                                    <p>{course.summary}</p>
 
                                     <div className="course-meta">
-                                        <span>{course.instructor}</span>
-                                        <span>{course.duration}</span>
+                                        <span>{"Instructor: " + course.instructor}</span>
+                                        <span>{course.duration + " · " + course.level}</span>
                                     </div>
 
-                                    <Link to={"/course-details.html?course=" + course.key}>View Course</Link>
+                                    <Link to={"/course-details.html?course=" + course.slug}>View Course</Link>
                                 </div>
                             </article>
                         ))}
                     </div>
+
+                    {status !== "done" || courseList.length === 0 ? (
+                        <p style={{ textAlign: "center", color: "#6b7280" }}>
+                            {status === "loading" && "Loading courses..."}
+                            {status === "error" && "Could not load courses. Please try again."}
+                            {status === "done" && "No courses found. Try another search."}
+                        </p>
+                    ) : null}
                 </section>
 
 

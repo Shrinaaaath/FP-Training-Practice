@@ -1,92 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import usePage from "../components/usePage.js";
 import { filterCourses, sortCourses } from "../js/my-learning.js";
-
-// Cards in their original order (the "Default" sort)
-const courseCards = [
-    {
-        status: "progress",
-        progress: "68",
-        name: "Complete Web Development",
-        img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700",
-        alt: "Web development workspace",
-        category: "DEVELOPMENT",
-        text: "Master HTML, CSS, JavaScript and responsive website development.",
-        instructor: "Instructor: Madhan Raj",
-        progressLabel: "68%",
-        modules: "8 / 12 Modules",
-        width: "68%",
-        linkText: "Continue Course →",
-    },
-    {
-        status: "progress",
-        progress: "42",
-        name: "Python for Data Science",
-        img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700",
-        alt: "Data science analytics",
-        category: "DATA & ANALYTICS",
-        text: "Explore Python programming, data analysis and machine learning.",
-        instructor: "Instructor: Perumal",
-        progressLabel: "42%",
-        modules: "4 / 10 Modules",
-        width: "42%",
-        linkText: "Continue Course →",
-    },
-    {
-        status: "progress",
-        progress: "81",
-        name: "UI UX Design Fundamentals",
-        img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=700",
-        alt: "UI UX design workspace",
-        category: "DESIGN",
-        title: "UI/UX Design Fundamentals",
-        text: "Learn wireframing, interface design and user experience principles.",
-        instructor: "Instructor: Gopi",
-        progressLabel: "81%",
-        modules: "7 / 8 Modules",
-        width: "81%",
-        linkText: "Continue Course →",
-    },
-    {
-        status: "completed",
-        progress: "100",
-        name: "Artificial Intelligence Basics",
-        img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=700",
-        alt: "Artificial intelligence technology",
-        category: "TECHNOLOGY",
-        text: "Understand AI concepts, machine learning and real-world applications.",
-        instructor: "Instructor: Ram",
-        progressLabel: "Completed",
-        modules: "10 / 10 Modules",
-        width: "100%",
-        linkText: "Review Course →",
-    },
-];
+import { api } from "../js/api.js";
 
 const filters = [
     { filter: "all", label: "All Courses" },
     { filter: "progress", label: "In Progress" },
     { filter: "completed", label: "Completed" },
-];
-
-const stats = [
-    { icon: "📚", value: "3", label: "Courses in Progress", note: "Currently enrolled" },
-    { icon: "📈", value: "64%", label: "Average Progress", note: "Across active courses" },
-    { icon: "🏆", value: "1", label: "Completed Courses", note: "In this course library" },
-    { icon: "🎯", value: "75%", label: "Weekly Goal", note: "3 of 4 learning hours" },
-];
-
-const activityDays = [
-    { day: "Mon", height: "40%" },
-    { day: "Tue", height: "75%" },
-    { day: "Wed", height: "55%" },
-    { day: "Thu", height: "90%" },
-    { day: "Fri", height: "65%" },
-    { day: "Sat", height: "30%" },
-    { day: "Sun", height: "10%" },
 ];
 
 function MyLearning() {
@@ -101,7 +24,60 @@ function MyLearning() {
     const [activeFilter, setActiveFilter] = useState("all");
     const [sortValue, setSortValue] = useState("default");
 
+    // Your enrolments and weekly activity come from the backend (MongoDB)
+    const [enrollments, setEnrollments] = useState([]);
+    const [overview, setOverview] = useState({ inProgress: 0, completed: 0, averageProgress: 0 });
+    const [activity, setActivity] = useState(null);
+    const [loaded, setLoaded] = useState(false);
+
+    useEffect(() => {
+        Promise.all([api("/enrollments"), api("/activity")])
+            .then(([enrollmentData, activityData]) => {
+                setEnrollments(enrollmentData.enrollments);
+                setOverview(enrollmentData.stats);
+                setActivity(activityData.activity);
+            })
+            .catch(() => {})
+            .finally(() => setLoaded(true));
+    }, []);
+
+    // Cards in their original order (the "Default" sort)
+    const courseCards = enrollments.map((item) => ({
+        slug: item.course.slug,
+        status: item.status,
+        progress: String(item.progress),
+        name: item.course.title,
+        img: item.course.thumbnail,
+        alt: item.course.title,
+        category: item.course.tag,
+        text: item.course.summary,
+        instructor: "Instructor: " + item.course.instructor,
+        details: item.course.duration + " · " + item.course.level,
+        progressLabel: item.status === "completed" ? "Completed" : item.progress + "%",
+        modules: item.modulesCompleted + " / " + item.totalModules + " Modules",
+        modulesOf: item.modulesCompleted + " of " + item.totalModules + " modules",
+        width: item.progress + "%",
+        linkText: item.status === "completed" ? "Review Course →" : "Continue Course →",
+    }));
+
     const sortedCards = sortCourses(courseCards, sortValue);
+
+    // "Continue Learning" shows the first course that is still in progress
+    const continueCard = courseCards.find((card) => card.status === "progress");
+
+    // Weekly goal numbers
+    const goalHours = activity ? activity.weeklyGoalHours : 4;
+    const weeklyHours = activity ? activity.weeklyHours : 0;
+    const goalPercent = goalHours > 0 ? Math.min(100, Math.round((weeklyHours / goalHours) * 100)) : 0;
+    const activityDays = activity ? activity.days : [];
+    const streak = activity ? activity.streak : 0;
+
+    const stats = [
+        { icon: "📚", value: String(overview.inProgress), label: "Courses in Progress", note: "Currently enrolled" },
+        { icon: "📈", value: overview.averageProgress + "%", label: "Average Progress", note: "Across active courses" },
+        { icon: "🏆", value: String(overview.completed), label: "Completed Courses", note: "In this course library" },
+        { icon: "🎯", value: goalPercent + "%", label: "Weekly Goal", note: weeklyHours + " of " + goalHours + " learning hours" },
+    ];
 
     const visibleCount = sortedCards.filter((card) =>
         filterCourses(card, searchText, activeFilter)
@@ -173,6 +149,7 @@ function MyLearning() {
 
 
                 {/* 3. Continue Learning */}
+                {continueCard && (
                 <section className="continue-learning">
 
                     <div className="learning-section-heading">
@@ -192,10 +169,7 @@ function MyLearning() {
                     <div className="continue-card">
 
                         <div className="continue-card-image">
-                            <img
-                                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"
-                                alt="Web development learning workspace"
-                            />
+                            <img src={continueCard.img} alt={continueCard.alt} />
 
                             <span className="continue-badge">IN PROGRESS</span>
                         </div>
@@ -203,32 +177,29 @@ function MyLearning() {
 
                         <div className="continue-card-content">
 
-                            <span className="course-category">DEVELOPMENT</span>
+                            <span className="course-category">{continueCard.category}</span>
 
-                            <h3>Complete Web Development</h3>
+                            <h3>{continueCard.name}</h3>
 
-                            <p>
-                                Continue learning HTML, CSS and JavaScript
-                                to build modern and responsive websites.
-                            </p>
+                            <p>{continueCard.text}</p>
 
                             <div className="continue-details">
-                                <span>Instructor: Madhan Raj</span>
-                                <span>Next: JavaScript Fundamentals</span>
+                                <span>{continueCard.instructor}</span>
+                                <span>{continueCard.details}</span>
                             </div>
 
 
                             <div className="learning-progress-heading">
-                                <strong>68% Completed</strong>
-                                <span>8 of 12 modules</span>
+                                <strong>{continueCard.progress + "% Completed"}</strong>
+                                <span>{continueCard.modulesOf}</span>
                             </div>
 
                             <div className="learning-progress-track">
-                                <span style={{ width: "68%" }}></span>
+                                <span style={{ width: continueCard.width }}></span>
                             </div>
 
 
-                            <Link to="/course-details.html" className="continue-btn">
+                            <Link to={"/course-details.html?course=" + continueCard.slug} className="continue-btn">
                                 Continue Learning →
                             </Link>
 
@@ -237,6 +208,7 @@ function MyLearning() {
                     </div>
 
                 </section>
+                )}
 
 
                 {/* 4. My Course Library */}
@@ -315,7 +287,7 @@ function MyLearning() {
                         {sortedCards.map((card) => (
                             <article
                                 className="my-course-card"
-                                key={card.name}
+                                key={card.slug}
                                 data-status={card.status}
                                 data-progress={card.progress}
                                 data-name={card.name}
@@ -345,7 +317,7 @@ function MyLearning() {
                                         <span style={{ width: card.width }}></span>
                                     </div>
 
-                                    <Link to="/course-details.html">{card.linkText}</Link>
+                                    <Link to={"/course-details.html?course=" + card.slug}>{card.linkText}</Link>
 
                                 </div>
 
@@ -355,8 +327,10 @@ function MyLearning() {
 
 
                     {/* Empty Search Result */}
-                    <p className="no-courses-message" id="noCoursesMessage" hidden={visibleCount !== 0}>
-                        No courses found. Try another search or filter.
+                    <p className="no-courses-message" id="noCoursesMessage" hidden={!loaded || visibleCount !== 0}>
+                        {courseCards.length === 0
+                            ? "You have not enrolled in any courses yet. Explore the courses to get started."
+                            : "No courses found. Try another search or filter."}
                     </p>
 
                 </section>
@@ -394,15 +368,22 @@ function MyLearning() {
                                 You're close to achieving this week's target.
                             </p>
 
-                            <div className="goal-progress-circle">
+                            <div
+                                className="goal-progress-circle"
+                                style={{
+                                    background:
+                                        "conic-gradient(var(--primary) 0deg " + goalPercent * 3.6 +
+                                        "deg, #e7e5f5 " + goalPercent * 3.6 + "deg 360deg)",
+                                }}
+                            >
                                 <div className="goal-circle-inner">
-                                    <strong>75%</strong>
+                                    <strong>{goalPercent + "%"}</strong>
                                     <span>Completed</span>
                                 </div>
                             </div>
 
                             <div className="goal-hours">
-                                <strong>3 / 4 Hours</strong>
+                                <strong>{weeklyHours + " / " + goalHours + " Hours"}</strong>
                                 <span>Weekly learning target</span>
                             </div>
 
@@ -429,7 +410,7 @@ function MyLearning() {
 
                             <div className="activity-footer">
                                 <span>Keep up your learning streak!</span>
-                                <strong>🔥 5 Day Streak</strong>
+                                <strong>{"🔥 " + streak + " Day Streak"}</strong>
                             </div>
 
                         </div>

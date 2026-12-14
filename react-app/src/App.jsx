@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Index from "./pages/index.jsx";
 import Courses from "./pages/courses.jsx";
 import CourseDetails from "./pages/course-details.jsx";
@@ -17,8 +18,8 @@ function App() {
                 <Route path="/index.html" element={<Index />} />
                 <Route path="/courses.html" element={<Courses />} />
                 <Route path="/course-details.html" element={<CourseDetails />} />
-                <Route path="/my-learning.html" element={<MyLearning />} />
-                <Route path="/profile.html" element={<Profile />} />
+                <Route path="/my-learning.html" element={<ProtectedRoute><MyLearning /></ProtectedRoute>} />
+                <Route path="/profile.html" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
                 <Route path="/login.html" element={<Login />} />
                 <Route path="*" element={<Index />} />
             </Routes>

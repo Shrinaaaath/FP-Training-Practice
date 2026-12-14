@@ -1,14 +1,11 @@
 import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import usePage from "../components/usePage.js";
-import {
-    countries,
-    isValidEmail,
-    isValidCountry,
-    getUsers,
-    getStoredData,
-} from "../js/login.js";
+import { countries, isValidEmail, isValidCountry } from "../js/login.js";
+import { api } from "../js/api.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 // Red error text shown under a field (same look as the original showError)
 function ErrorMsg({ message }) {
@@ -29,6 +26,13 @@ function Login() {
         viewport: false,
     });
 
+    const { setUser } = useAuth();
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    // After logging in, go back to the page the visitor wanted (or My Learning)
+    const goAfterLogin = (location.state && location.state.from) || "/my-learning.html";
+
     // Login form values and errors
     const [loginEmail, setLoginEmail] = useState("");
     const [loginPassword, setLoginPassword] = useState("");
@@ -41,16 +45,8 @@ function Login() {
     const [signupPassword, setSignupPassword] = useState("");
     const [signupErrors, setSignupErrors] = useState({});
 
-    // Stored JSON shown in the viewer at the bottom of the page
-    const [storedData, setStoredData] = useState(getStoredData);
-
-    function showStoredData() {
-        setStoredData(getStoredData());
-    }
-
-
     // Login form
-    function handleLogin(e) {
+    async function handleLogin(e) {
         e.preventDefault();
 
         var errors = {};
@@ -68,37 +64,34 @@ function Login() {
             errors.password = "Password must be at least 6 characters.";
         }
 
-        if (Object.keys(errors).length === 0) {
-            var user = getUsers().find(function (u) {
-                return u.email === email.toLowerCase() && u.password === loginPassword;
-            });
-
-            if (!user) {
-                errors.password = "Invalid email or password.";
-            } else {
-                // remember who is logged in (without the password)
-                localStorage.setItem("currentUser", JSON.stringify({
-                    name: user.name,
-                    email: user.email,
-                    country: user.country,
-                    loggedInAt: new Date().toISOString()
-                }));
-
-                setLoginErrors({});
-                alert("Login successful!");
-                setLoginEmail("");
-                setLoginPassword("");
-                showStoredData();
-                return;
-            }
+        if (Object.keys(errors).length > 0) {
+            setLoginErrors(errors);
+            return;
         }
 
-        setLoginErrors(errors);
+        try {
+            // The backend checks the account and sets the login cookie
+            const data = await api("/auth/login", {
+                method: "POST",
+                body: { email: email, password: loginPassword },
+            });
+
+            setLoginErrors({});
+            alert("Login successful!");
+            setLoginEmail("");
+            setLoginPassword("");
+            setUser(data.user);
+            navigate(goAfterLogin);
+        } catch (err) {
+            setLoginErrors(
+                Object.keys(err.errors).length > 0 ? err.errors : { password: err.message }
+            );
+        }
     }
 
 
     // Sign up form
-    function handleSignup(e) {
+    async function handleSignup(e) {
         e.preventDefault();
 
         var errors = {};
@@ -126,41 +119,36 @@ function Login() {
             errors.password = "Password must be at least 6 characters.";
         }
 
-        if (Object.keys(errors).length === 0) {
-            var users = getUsers();
-            var newEmail = email.toLowerCase();
-
-            if (users.some(function (u) { return u.email === newEmail; })) {
-                errors.email = "This email is already registered.";
-            } else {
-                users.push({
-                    name: signupName.trim(),
-                    email: newEmail,
-                    country: signupCountry.trim(),
-                    password: signupPassword,
-                    createdAt: new Date().toISOString()
-                });
-                localStorage.setItem("users", JSON.stringify(users));
-
-                setSignupErrors({});
-                alert("Account created successfully!");
-                setSignupName("");
-                setSignupEmail("");
-                setSignupCountry("");
-                setSignupPassword("");
-                showStoredData();
-                return;
-            }
+        if (Object.keys(errors).length > 0) {
+            setSignupErrors(errors);
+            return;
         }
 
-        setSignupErrors(errors);
-    }
+        try {
+            // The backend saves the account (password hashed) in MongoDB
+            const data = await api("/auth/register", {
+                method: "POST",
+                body: {
+                    name: signupName.trim(),
+                    email: email,
+                    country: signupCountry.trim(),
+                    password: signupPassword,
+                },
+            });
 
-
-    function handleClearData() {
-        localStorage.removeItem("users");
-        localStorage.removeItem("currentUser");
-        showStoredData();
+            setSignupErrors({});
+            alert("Account created successfully!");
+            setSignupName("");
+            setSignupEmail("");
+            setSignupCountry("");
+            setSignupPassword("");
+            setUser(data.user);
+            navigate(goAfterLogin);
+        } catch (err) {
+            setSignupErrors(
+                Object.keys(err.errors).length > 0 ? err.errors : { email: err.message }
+            );
+        }
     }
 
 
@@ -258,18 +246,6 @@ function Login() {
 
                         <button type="submit">Sign Up</button>
                     </form>
-                </section>
-
-                <section>
-                    <h2>Stored Login Details (JSON)</h2>
-                    <p>Saved locally in this browser (localStorage).</p>
-                    <pre
-                        id="stored-data"
-                        style={{ background: "#f4f4f4", color: "#222", padding: "12px", overflow: "auto" }}
-                    >
-                        {JSON.stringify(storedData, null, 2)}
-                    </pre>
-                    <button type="button" id="clear-data" onClick={handleClearData}>Clear Stored Data</button>
                 </section>
 
             </main>

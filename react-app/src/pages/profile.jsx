@@ -1,6 +1,32 @@
+import { useState } from "react";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import usePage from "../components/usePage.js";
+import { api } from "../js/api.js";
+import { isValidEmail } from "../js/login.js";
+import { useAuth } from "../context/AuthContext.jsx";
+
+// Red error text under a field (same look as the login page)
+function ErrorMsg({ message }) {
+    if (!message) {
+        return null;
+    }
+    return (
+        <p className="error-msg" style={{ color: "red", fontSize: "0.9em" }}>
+            {message}
+        </p>
+    );
+}
+
+// "Sameer Vignesh" -> "SV", "Sameer" -> "S"
+function getInitials(name) {
+    return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((word) => word.charAt(0).toUpperCase())
+        .join("");
+}
 
 function Profile() {
     usePage({
@@ -8,6 +34,61 @@ function Profile() {
         bodyClass: "profile-page",
         viewport: true,
     });
+
+    // The logged-in user (this page is only reachable when logged in)
+    const { user, setUser } = useAuth();
+
+    // Form values start from the saved profile
+    const [name, setName] = useState(user.name || "");
+    const [email, setEmail] = useState(user.email || "");
+    const [phone, setPhone] = useState(user.phone || "");
+    const [location, setLocation] = useState(user.location || "");
+    const [goal, setGoal] = useState(user.goal || "");
+    const [errors, setErrors] = useState({});
+    const [message, setMessage] = useState("Your profile information is displayed here.");
+
+    async function handleSave(e) {
+        e.preventDefault();
+
+        var newErrors = {};
+
+        if (name.trim() === "") {
+            newErrors.name = "Full name is required.";
+        }
+
+        if (email.trim() === "") {
+            newErrors.email = "Email is required.";
+        } else if (!isValidEmail(email.trim())) {
+            newErrors.email = "Enter a valid email address.";
+        }
+
+        if (Object.keys(newErrors).length > 0) {
+            setErrors(newErrors);
+            setMessage("Please fix the highlighted fields.");
+            return;
+        }
+
+        try {
+            const data = await api("/profile", {
+                method: "PUT",
+                body: {
+                    name: name.trim(),
+                    email: email.trim(),
+                    phone: phone.trim(),
+                    location: location.trim(),
+                    goal: goal.trim(),
+                },
+            });
+
+            // Show the saved details everywhere (left card, header tooltip...)
+            setUser(data.user);
+            setErrors({});
+            setMessage("Profile saved successfully.");
+        } catch (err) {
+            setErrors(err.errors || {});
+            setMessage(err.message);
+        }
+    }
 
     return (
         <>
@@ -39,15 +120,15 @@ function Profile() {
                         <aside className="profile-card">
 
                             <div className="avatar" aria-hidden="true">
-                                SV
+                                {getInitials(user.name)}
                             </div>
 
-                            <h3>Sameer</h3>
+                            <h3>{user.name}</h3>
 
                             <span className="profile-role">Student Learner</span>
 
                             <p className="profile-email">
-                                sameer@example.com
+                                {user.email}
                             </p>
 
                             <div className="profile-divider"></div>
@@ -56,10 +137,7 @@ function Profile() {
                                 <h4>About Me</h4>
 
                                 <p>
-                                    Passionate about technology, programming
-                                    and building modern digital experiences.
-                                    Always interested in learning new skills
-                                    and exploring innovative ideas.
+                                    {user.about || "Tell us a little about yourself and what you want to learn."}
                                 </p>
                             </div>
 
@@ -74,7 +152,7 @@ function Profile() {
 
                                 <div className="profile-info-item">
                                     <span>Location</span>
-                                    <strong>Tamil Nadu, India</strong>
+                                    <strong>{user.location || user.country}</strong>
                                 </div>
 
                             </div>
@@ -86,9 +164,9 @@ function Profile() {
                                 <h4>Learning Interests</h4>
 
                                 <div className="interest-tags">
-                                    <span>Web Development</span>
-                                    <span>Programming</span>
-                                    <span>Technology</span>
+                                    {user.interests && user.interests.map((interest) => (
+                                        <span key={interest}>{interest}</span>
+                                    ))}
                                 </div>
 
                             </div>
@@ -99,7 +177,7 @@ function Profile() {
 
                                 <span>MY LEARNING GOAL</span>
 
-                                <h4>Become a Full-Stack Developer</h4>
+                                <h4>{user.goal || "Set your learning goal"}</h4>
 
                                 <p>
                                     Building strong technical skills
@@ -126,15 +204,17 @@ function Profile() {
                             </div>
 
 
-                            <form>
+                            <form noValidate onSubmit={handleSave}>
 
                                 <label>
                                     Full Name
                                     <input
                                         type="text"
                                         name="name"
-                                        defaultValue="Sameer"
+                                        value={name}
+                                        onChange={(e) => setName(e.target.value)}
                                     />
+                                    <ErrorMsg message={errors.name} />
                                 </label>
 
 
@@ -143,8 +223,10 @@ function Profile() {
                                     <input
                                         type="email"
                                         name="email"
-                                        defaultValue="sameer@example.com"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
                                     />
+                                    <ErrorMsg message={errors.email} />
                                 </label>
 
 
@@ -153,8 +235,10 @@ function Profile() {
                                     <input
                                         type="tel"
                                         name="phone"
-                                        defaultValue="+1 555 0123"
+                                        value={phone}
+                                        onChange={(e) => setPhone(e.target.value)}
                                     />
+                                    <ErrorMsg message={errors.phone} />
                                 </label>
 
 
@@ -163,8 +247,10 @@ function Profile() {
                                     <input
                                         type="text"
                                         name="location"
-                                        defaultValue="Tamil Nadu, India"
+                                        value={location}
+                                        onChange={(e) => setLocation(e.target.value)}
                                     />
+                                    <ErrorMsg message={errors.location} />
                                 </label>
 
 
@@ -173,14 +259,16 @@ function Profile() {
                                     <input
                                         type="text"
                                         name="goal"
-                                        defaultValue="Become a full-stack developer"
+                                        value={goal}
+                                        onChange={(e) => setGoal(e.target.value)}
                                     />
+                                    <ErrorMsg message={errors.goal} />
                                 </label>
 
 
                                 <div className="profile-form-actions">
                                     <button type="submit">Save Changes</button>
-                                    <span>Your profile information is displayed here.</span>
+                                    <span>{message}</span>
                                 </div>
 
                             </form>

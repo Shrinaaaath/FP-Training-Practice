@@ -1,22 +1,67 @@
-import { Link, useSearchParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import usePage from "../components/usePage.js";
-import { courses } from "../js/course-data.js";
+import { api } from "../js/api.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 function CourseDetails() {
-    // Identify selected course from URL (?course=web)
+    // Identify selected course from URL (?course=web); unknown or missing -> web
     const [params] = useSearchParams();
 
-    const selectedCourse = params.get("course");
+    const selectedCourse = params.get("course") || "web";
 
-    const course = courses[selectedCourse] || courses.web;
+    const { user } = useAuth();
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    // The course comes from the backend (MongoDB). null = still loading.
+    const [course, setCourse] = useState(null);
+
+    useEffect(() => {
+        setCourse(null);
+
+        api("/courses/" + encodeURIComponent(selectedCourse))
+            .then((data) => setCourse(data.course))
+            .catch(() => {
+                // Unknown course: show the web course, like the original page did
+                api("/courses/web")
+                    .then((data) => setCourse(data.course))
+                    .catch(() => {});
+            });
+    }, [selectedCourse]);
 
     usePage({
-        title: course.title + " - NEXORA",
+        title: course ? course.title + " - NEXORA" : "Course Details - NEXORA",
         bodyClass: "course-details-page",
         viewport: true,
     });
+
+    // "Enroll" buttons: enrol when logged in, otherwise go to the login page
+    async function handleEnroll(e) {
+        if (!user || !course) {
+            // Link goes to /login.html; remember this page so login brings us back
+            return;
+        }
+
+        e.preventDefault();
+
+        try {
+            await api("/enrollments", { method: "POST", body: { courseSlug: course.slug } });
+            alert("You are enrolled in " + course.title + "!");
+        } catch (err) {
+            alert(err.message);
+        }
+
+        navigate("/my-learning.html");
+    }
+
+    const loginLink = { pathname: "/login.html" };
+    const loginState = { from: location.pathname + location.search };
+
+    const outcomes = course ? course.outcomes : [];
+    const curriculum = course ? course.curriculum : [];
 
     return (
         <>
@@ -31,30 +76,30 @@ function CourseDetails() {
 
                     <div className="details-hero-content">
 
-                        <span className="details-category" id="course-category">{course.category}</span>
+                        <span className="details-category" id="course-category">{course ? course.category : ""}</span>
 
-                        <h2 id="course-title">{course.title}</h2>
+                        <h2 id="course-title">{course ? course.title : "Loading Course..."}</h2>
 
-                        <p id="course-subtitle">{course.subtitle}</p>
+                        <p id="course-subtitle">{course ? course.subtitle : ""}</p>
 
                         <div className="course-information">
 
-                            <span id="course-instructor">{"Instructor: " + course.instructor}</span>
+                            <span id="course-instructor">{course ? "Instructor: " + course.instructor : ""}</span>
 
-                            <span id="course-duration">{"Duration: " + course.duration}</span>
+                            <span id="course-duration">{course ? "Duration: " + course.duration : ""}</span>
 
-                            <span id="course-level">{"Level: " + course.level}</span>
+                            <span id="course-level">{course ? "Level: " + course.level : ""}</span>
 
                         </div>
 
-                        <Link to="/login.html" className="details-enroll-btn">
+                        <Link to={loginLink} state={loginState} onClick={handleEnroll} className="details-enroll-btn">
                             Enroll Now
                         </Link>
 
                     </div>
 
                     <div className="details-hero-image">
-                        <img id="course-image" src={course.image} alt={course.title} />
+                        <img id="course-image" src={course ? course.image : ""} alt={course ? course.title : "Course Image"} />
                     </div>
 
                 </section>
@@ -69,7 +114,7 @@ function CourseDetails() {
 
                         <h2>About This Course</h2>
 
-                        <p id="course-description">{course.description}</p>
+                        <p id="course-description">{course ? course.description : ""}</p>
 
                     </div>
 
@@ -90,7 +135,7 @@ function CourseDetails() {
                     </div>
 
                     <div className="learning-grid" id="learning-outcomes">
-                        {course.outcomes.map((item, index) => (
+                        {outcomes.map((item, index) => (
                             <article className="learning-card" key={item}>
                                 <span className="learning-number">{String(index + 1).padStart(2, "0")}</span>
                                 <h3>{item}</h3>
@@ -115,7 +160,7 @@ function CourseDetails() {
                     </div>
 
                     <div className="curriculum-grid" id="course-curriculum">
-                        {course.curriculum.map((module, index) => (
+                        {curriculum.map((module, index) => (
                             <article className="curriculum-card" key={module.title}>
                                 <span className="module-number">MODULE {String(index + 1).padStart(2, "0")}</span>
                                 <h3>{module.title}</h3>
@@ -132,14 +177,18 @@ function CourseDetails() {
 
                     <span className="section-tag">START YOUR JOURNEY</span>
 
-                    <h2 id="cta-title">{"Ready to Learn " + course.category + "?"}</h2>
+                    <h2 id="cta-title">
+                        {course ? "Ready to Learn " + course.category + "?" : "Ready to Start Learning?"}
+                    </h2>
 
                     <p id="cta-description">
-                        {"Start your learning journey with " + course.title +
-                            " and develop skills for your future."}
+                        {course
+                            ? "Start your learning journey with " + course.title +
+                              " and develop skills for your future."
+                            : "Take the next step towards building your skills and achieving your goals."}
                     </p>
 
-                    <Link to="/login.html" className="details-cta-btn">
+                    <Link to={loginLink} state={loginState} onClick={handleEnroll} className="details-cta-btn">
                         Enroll in This Course
                     </Link>
 
