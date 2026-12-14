@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import usePage from "../components/usePage.js";
+import Mascot from "../components/Mascot.jsx";
 import { api } from "../js/api.js";
 
 const highlights = [
@@ -52,6 +53,8 @@ function Index() {
             <main>
 
                 <section className="hero-section">
+
+                    <Mascot variant="home" />
 
                     <div className="hero-content">
 

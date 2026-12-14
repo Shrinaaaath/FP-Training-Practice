@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import usePage from "../components/usePage.js";
+import Mascot from "../components/Mascot.jsx";
 import { countries, isValidEmail, isValidCountry } from "../js/login.js";
 import { api } from "../js/api.js";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -32,6 +33,37 @@ function Login() {
 
     // After logging in, go back to the page the visitor wanted (or My Learning)
     const goAfterLogin = (location.state && location.state.from) || "/my-learning.html";
+
+    // The robot: follows the typing, and covers its eyes for passwords
+    const [covering, setCovering] = useState(false);
+    const [look, setLook] = useState({ x: 0, y: 0 });
+
+    // side: -1 = the login form (left of the robot), 1 = the sign up form (right)
+    function handleFieldFocus(e, side) {
+        if (e.target.tagName !== "INPUT") {
+            return;
+        }
+        if (e.target.type === "password") {
+            setCovering(true);
+        } else {
+            setCovering(false);
+            setLook({ x: side * 5, y: 4 });
+        }
+    }
+
+    function handleFieldInput(e, side) {
+        if (e.target.tagName !== "INPUT" || e.target.type === "password") {
+            return;
+        }
+        // as the text gets longer, the caret moves along the field
+        var progress = Math.min(e.target.value.length, 24) / 24;
+        setLook({ x: side === -1 ? -6 + progress * 5 : 3 + progress * 3, y: 4 });
+    }
+
+    function handleFieldBlur() {
+        setCovering(false);
+        setLook({ x: 0, y: 0 });
+    }
 
     // Login form values and errors
     const [loginEmail, setLoginEmail] = useState("");
@@ -162,7 +194,14 @@ function Login() {
                     <h2>Welcome Back!</h2>
                     <p>Login to continue your learning journey.</p>
 
-                    <form id="login-form" noValidate onSubmit={handleLogin}>
+                    <form
+                        id="login-form"
+                        noValidate
+                        onSubmit={handleLogin}
+                        onFocus={(e) => handleFieldFocus(e, -1)}
+                        onInput={(e) => handleFieldInput(e, -1)}
+                        onBlur={handleFieldBlur}
+                    >
                         <label htmlFor="login-email">Email Address</label>
                         <input
                             type="email"
@@ -187,13 +226,22 @@ function Login() {
 
                         <button type="submit">Login</button>
                     </form>
+                
+                    <Mascot variant="login" covering={covering} look={look} />
                 </section>
 
                 <section>
                     <h2>Create Your Account</h2>
                     <p>Join NEXORA and start learning today.</p>
 
-                    <form id="signup-form" noValidate onSubmit={handleSignup}>
+                    <form
+                        id="signup-form"
+                        noValidate
+                        onSubmit={handleSignup}
+                        onFocus={(e) => handleFieldFocus(e, 1)}
+                        onInput={(e) => handleFieldInput(e, 1)}
+                        onBlur={handleFieldBlur}
+                    >
                         <label htmlFor="signup-name">Full Name</label>
                         <input
                             type="text"

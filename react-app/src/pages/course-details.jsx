@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router-do
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import usePage from "../components/usePage.js";
+import Mascot from "../components/Mascot.jsx";
 import { api } from "../js/api.js";
 import { useAuth } from "../context/AuthContext.jsx";
 
@@ -101,6 +102,7 @@ function CourseDetails() {
 
                     <div className="details-hero-image">
                         <img id="course-image" src={course ? course.image : ""} alt={course ? course.title : "Course Image"} />
+                        <Mascot variant="details" />
                     </div>
 
                 </section>

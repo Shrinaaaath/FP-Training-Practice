@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
+import logoIcon from "../assets/logo-icon.svg";
 
 // Header is identical on every page; only the home page marks "Home" as active.
 // The last link says "Login" when logged out and "Logout" when logged in
@@ -16,7 +17,12 @@ function Header({ homeActive = false }) {
 
     return (
         <header>
-            <h1>NEXORA</h1>
+            <h1 className="brand">
+                <Link to="/index.html" className="brand-link" aria-label="NEXORA home">
+                    <img className="brand-logo" src={logoIcon} alt="" />
+                    <span>NEXORA</span>
+                </Link>
+            </h1>
 
             <nav>
                 <Link to="/index.html" className={homeActive ? "active" : undefined}>Home</Link>

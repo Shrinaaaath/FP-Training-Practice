@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import usePage from "../components/usePage.js";
+import Mascot from "../components/Mascot.jsx";
 import { api } from "../js/api.js";
 
 const categories = [
@@ -58,6 +59,9 @@ function Courses() {
 
                 {/* Hero Section */}
                 <section className="catalog-hero">
+
+                    <Mascot variant="courses" />
+
                     <div className="catalog-hero-content">
                         <span className="catalog-tag">EXPLORE YOUR POTENTIAL</span>
 

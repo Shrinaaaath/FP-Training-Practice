@@ -2,6 +2,7 @@ import { useState } from "react";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import usePage from "../components/usePage.js";
+import Mascot from "../components/Mascot.jsx";
 import { api } from "../js/api.js";
 import { isValidEmail } from "../js/login.js";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -108,6 +109,8 @@ function Profile() {
                         Manage your personal information, explore your learning interests
                         and customize your NEXORA experience.
                     </p>
+                
+                    <Mascot variant="profile" />
                 </section>
 
 
