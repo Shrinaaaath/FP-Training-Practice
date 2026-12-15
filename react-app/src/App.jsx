@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import Chatbot from "./components/Chatbot.jsx";
 import Index from "./pages/index.jsx";
 import Courses from "./pages/courses.jsx";
 import CourseDetails from "./pages/course-details.jsx";
@@ -23,6 +24,9 @@ function App() {
                 <Route path="/login.html" element={<Login />} />
                 <Route path="*" element={<Index />} />
             </Routes>
+
+            {/* chatbot icon: shown on every page */}
+            <Chatbot />
         </>
     );
 }

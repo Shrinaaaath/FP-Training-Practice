@@ -122,6 +122,8 @@ function Profile() {
                         {/* Left: Profile Overview */}
                         <aside className="profile-card">
 
+                            <div className="profile-card-main">
+
                             <div className="avatar" aria-hidden="true">
                                 {getInitials(user.name)}
                             </div>
@@ -134,7 +136,12 @@ function Profile() {
                                 {user.email}
                             </p>
 
+                            </div>
+
+
                             <div className="profile-divider"></div>
+
+                            <div className="profile-card-details">
 
                             <div className="profile-intro">
                                 <h4>About Me</h4>
@@ -171,6 +178,8 @@ function Profile() {
                                         <span key={interest}>{interest}</span>
                                     ))}
                                 </div>
+
+                            </div>
 
                             </div>
 

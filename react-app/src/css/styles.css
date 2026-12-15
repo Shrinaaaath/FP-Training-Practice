@@ -3495,3 +3495,484 @@ body.login-page main > section:first-child {
         transition: none !important;
     }
 }
+
+
+
+
+/* =========================================
+   CHATBOT (home page helper)
+   Everything is scoped under .chatbot so it
+   does not touch the existing button / form /
+   input styles of the site.
+========================================= */
+
+.chatbot {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+    font-family: Inter, "Segoe UI", sans-serif;
+}
+
+/* reset the site's global button / form / input rules inside the chatbot */
+.chatbot button {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    transform: none;
+    font-family: inherit;
+}
+
+.chatbot button:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.chatbot form {
+    max-width: none;
+    margin: 0;
+    display: block;
+}
+
+.chatbot input {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+/* ---- round icon button ---- */
+
+.chatbot .chatbot-toggle {
+    position: relative;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #8a7df7, #5446c9);
+    box-shadow: 0 12px 28px rgba(84, 70, 201, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chatbot .chatbot-toggle:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 16px 32px rgba(84, 70, 201, 0.48);
+    background: linear-gradient(135deg, #8a7df7, #5446c9);
+}
+
+.chatbot .chatbot-toggle:not(.chatbot-toggle-open)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(102, 87, 223, 0.55);
+    animation: chatbot-pulse 2.6s ease-out infinite;
+    pointer-events: none;
+}
+
+.chatbot-toggle-x {
+    color: white;
+    font-size: 36px;
+    line-height: 1;
+    font-weight: 400;
+}
+
+/* ---- chat panel ---- */
+
+.chatbot-panel {
+    width: min(350px, calc(100vw - 32px));
+    max-height: min(560px, calc(100vh - 130px));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 20px 50px rgba(33, 30, 77, 0.28);
+    border: 1px solid #e3e0fa;
+    animation: chatbot-open 0.25s ease-out;
+    transform-origin: bottom right;
+}
+
+.chatbot-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #211e4d, #4d43b8);
+    color: white;
+}
+
+.chatbot-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1efff;
+    flex: 0 0 auto;
+}
+
+.chatbot-title {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.chatbot-title strong {
+    font-size: 16px;
+}
+
+.chatbot-title span {
+    font-size: 12px;
+    color: #bfeffa;
+}
+
+.chatbot .chatbot-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 22px;
+    line-height: 1;
+    font-weight: 400;
+}
+
+.chatbot .chatbot-close:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.chatbot-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #f8f8fe;
+}
+
+.chatbot-message {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    line-height: 1.45;
+    animation: chatbot-pop 0.2s ease-out;
+}
+
+.chatbot-message-bot {
+    align-self: flex-start;
+    background: white;
+    color: var(--ink);
+    border: 1px solid #e8e9f2;
+    border-bottom-left-radius: 4px;
+}
+
+.chatbot-message-user {
+    align-self: flex-end;
+    background: var(--primary);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+/* ---- quick questions ---- */
+
+.chatbot-questions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.chatbot .chatbot-question {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #d9d6f5;
+    background: white;
+    color: var(--primary-dark);
+    text-align: left;
+    font-size: 14.5px;
+    font-weight: 600;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.chatbot .chatbot-question:hover {
+    background: #f1efff;
+    border-color: var(--primary);
+    color: var(--primary-dark);
+    transform: translateX(3px);
+}
+
+/* ---- feedback form ---- */
+
+.chatbot-feedback {
+    padding: 14px;
+    border-radius: 14px;
+    background: white;
+    border: 1px solid #e8e9f2;
+}
+
+.chatbot-label {
+    display: block;
+    margin: 10px 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.chatbot-label:first-child {
+    margin-top: 0;
+}
+
+.chatbot-stars {
+    display: flex;
+    gap: 4px;
+}
+
+.chatbot .chatbot-star {
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    color: #cfd0e3;
+    font-size: 28px;
+    line-height: 1;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.chatbot .chatbot-star:hover {
+    background: transparent;
+    transform: scale(1.15);
+}
+
+.chatbot .chatbot-star-on,
+.chatbot .chatbot-star-on:hover {
+    color: #f5b83d;
+}
+
+.chatbot textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    resize: vertical;
+    min-height: 70px;
+    color: var(--ink);
+    font: 14px Inter, "Segoe UI", sans-serif;
+}
+
+.chatbot textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(102, 87, 223, 0.08);
+}
+
+.chatbot-error {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    color: #d6336c;
+}
+
+.chatbot-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.chatbot .chatbot-primary,
+.chatbot .chatbot-secondary {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.chatbot .chatbot-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.chatbot .chatbot-primary:hover {
+    background: var(--primary-dark);
+}
+
+.chatbot .chatbot-primary:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+.chatbot .chatbot-secondary {
+    background: #f1efff;
+    color: var(--primary-dark);
+}
+
+.chatbot .chatbot-secondary:hover {
+    background: #e6e2ff;
+}
+
+@keyframes chatbot-open {
+    from { opacity: 0; transform: translateY(12px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes chatbot-pop {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes chatbot-pulse {
+    0%   { transform: scale(1);   opacity: 0.8; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+@media (max-width: 480px) {
+    .chatbot {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chatbot *,
+    .chatbot *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+
+
+/* =========================================
+   PROFILE: compact wide layout
+   On wide screens the page uses the full width
+   and is much shorter, so the whole profile
+   fits on one screen. Smaller screens keep the
+   original layout.
+========================================= */
+
+@media (min-width: 1101px) {
+
+    .profile-page .profile-hero {
+        min-height: 0;
+        padding: 26px 8%;
+    }
+
+    .profile-page .profile-hero h2 {
+        margin-bottom: 8px;
+        font-size: 46px;
+    }
+
+    .profile-page .profile-hero p {
+        line-height: 1.6;
+    }
+
+    .profile-page .mascot-profile {
+        width: 140px;
+        right: calc(12% - 70px);
+        margin-top: -76px;
+    }
+
+    .profile-page .profile-content-section {
+        padding: 26px 3%;
+    }
+
+    .profile-page .profile-layout {
+        max-width: 1600px;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    /* left card: two columns (who you are | about, info, interests) and the goal under the avatar */
+    .profile-page .profile-card {
+        padding: 26px 30px;
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        column-gap: 30px;
+        align-items: start;
+    }
+
+    .profile-page .profile-card-main {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .profile-page .profile-card-details {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+
+    .profile-page .profile-divider {
+        display: none;
+    }
+
+    .profile-page .profile-goal-card {
+        grid-column: 1;
+        grid-row: 2;
+        margin-top: 16px;
+        padding: 15px;
+    }
+
+    .profile-page .avatar {
+        width: 88px;
+        height: 88px;
+        margin-bottom: 10px;
+        font-size: 30px;
+    }
+
+    .profile-page .profile-card h3 {
+        font-size: 22px;
+    }
+
+    .profile-page .profile-email {
+        margin-top: 8px;
+    }
+
+    .profile-page .profile-intro p {
+        line-height: 1.65;
+    }
+
+    .profile-page .profile-info {
+        margin-top: 14px;
+        padding: 13px 15px;
+        flex-direction: row;
+        gap: 40px;
+    }
+
+    .profile-page .profile-interests {
+        margin-top: 16px;
+    }
+
+    .profile-page .profile-goal-card h4 {
+        margin: 6px 0;
+    }
+
+    /* right form */
+    .profile-page .profile-form {
+        padding: 28px 32px;
+    }
+
+    .profile-page .profile-form-heading {
+        margin-bottom: 18px;
+    }
+
+    .profile-page .profile-form form {
+        gap: 14px 18px;
+    }
+
+    .profile-page .profile-form input {
+        height: 46px;
+        margin-top: 6px;
+    }
+}
